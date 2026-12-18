@@ -9,7 +9,6 @@ export class ProyeccionService {
         @InjectRepository(Proyeccion)
         private readonly proyeccionRepository: Repository<Proyeccion>,
 
-
     ) {}
 
      findAll() {

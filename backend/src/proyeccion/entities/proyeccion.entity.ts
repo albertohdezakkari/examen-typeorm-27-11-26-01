@@ -13,7 +13,6 @@ export class Proyeccion {
   duracionMinutos!: number;
 
   @ManyToOne(() => Cine, (cine) => cine.proyecciones, { nullable: false })
-
   @JoinColumn({ name: "ID_CINE" })
 
   cine!: Cine;
