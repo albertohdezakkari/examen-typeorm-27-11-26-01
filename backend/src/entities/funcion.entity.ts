@@ -13,5 +13,4 @@ export class Funcion{
     
     @OneToMany(() => Incidencia, (incidencia) => incidencia.funcion)
     incidencias:Incidencia[];
-
 }

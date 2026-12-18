@@ -15,7 +15,6 @@ import { TypeOrmModule } from '@nestjs/typeorm';
      Medida
     ])
     ],
-
   providers: [TeatroService],
   controllers: [TeatroController]
 })

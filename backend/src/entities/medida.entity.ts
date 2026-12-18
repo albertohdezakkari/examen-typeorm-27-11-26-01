@@ -12,5 +12,4 @@ export class Medida{
     @OneToMany(() => IndidenciaMedida, 
         (incidenciaMedidas) => incidenciaMedidas.medida)
     incidenciaMedidas:IndidenciaMedida[];
-
 }

@@ -4,11 +4,11 @@ import { Funcion } from 'src/entities/funcion.entity';
 import { IndidenciaMedida } from 'src/entities/incidencia-medida.entity';
 import { Incidencia } from 'src/entities/incidencia.entity';
 import { Medida } from 'src/entities/medida.entity';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 
 @Injectable()
 export class TeatroService {
-    constructor(
+            constructor(
             @InjectRepository(Incidencia)
             private readonly incidenciaRepository: Repository<Incidencia>,
             @InjectRepository(Funcion)
@@ -18,7 +18,22 @@ export class TeatroService {
             @InjectRepository(IndidenciaMedida)
             private readonly incidenciaMedidaRepository: Repository<IndidenciaMedida>,
         ) {}
-            findAll() {
-                return this.funcionRepository.find();
-            }
-}
+
+        // DAO findAll()
+        findAll() {
+           return this.funcionRepository.find(); // SELECT * FROM FUNCION
+        }
+        addFuncionEnma(nombre: string, aforo: number) {
+            // create 
+            /// save
+             const funcion = this.funcionRepository.create({
+                        nombre,
+                        aforo
+                    });
+            return this.funcionRepository.save(funcion);
+
+
+        }
+
+
+    }
